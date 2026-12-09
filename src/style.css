@@ -1,0 +1,112 @@
+ * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #1c1c1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+        }
+
+        .calculator {
+            background: #1c1c1e;
+            border-radius: 44px;
+            padding: 24px;
+            width: 320px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .display {
+            text-align: right;
+            padding: 12px 8px 20px;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .display .expression {
+            color: rgba(255,255,255,0.4);
+            font-size: 18px;
+            min-height: 24px;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .display .current {
+            color: #ffffff;
+            font-size: 64px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            line-height: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .display .current.small {
+            font-size: 42px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .btn {
+            height: 64px;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: filter 0.1s ease, transform 0.08s ease;
+            font-family: inherit;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            filter: brightness(1.4);
+            transform: scale(0.94);
+        }
+
+        /* Gray buttons — digits & decimal */
+        .btn-gray {
+            background: #505050;
+            color: #ffffff;
+        }
+
+        /* Dark gray buttons — AC, +/-, % */
+        .btn-dark {
+            background: #d4d4d2;
+            color: #1c1c1e;
+        }
+
+        /* Orange buttons — operators */
+        .btn-orange {
+            background: #ff9f0a;
+            color: #ffffff;
+        }
+
+        .btn-orange.active {
+            background: #ffffff;
+            color: #ff9f0a;
+        }
+
+        /* Wide zero button */
+        .btn-wide {
+            border-radius: 32px;
+            grid-column: span 2;
+            text-align: left;
+            padding-left: 24px;
+            font-size: 28px;
+        }
